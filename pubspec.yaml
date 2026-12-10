@@ -1,0 +1,49 @@
+name: tunnel_deck_app
+description: "TunnelDeck - a local-first Cloudflare Tunnel manager for Windows."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.13.0
+  forui: ^0.28.1
+  forui_lucide: ^0.28.0
+  window_manager: ^0.7.2
+  tray_manager: ^0.9.2
+  nativeapi: ^0.6.3
+  nativeapi_flutter: ^0.6.3
+  shared_preferences: ^2.5.6
+  http: ^1.6.0
+  yaml: ^3.1.4
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  intl: ^0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/app_icon.ico
+    - assets/app_icon_32.png
+    - assets/app_icon_16.png
+  fonts:
+    - family: SourceSerif4
+      fonts:
+        - asset: assets/fonts/SourceSerif4.ttf
+    - family: NotoSerifSC
+      fonts:
+        - asset: assets/fonts/NotoSerifSC.ttf
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC.ttf
