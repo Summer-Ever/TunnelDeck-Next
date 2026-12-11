@@ -101,11 +101,27 @@ void main() {
       expect(env.store.loadMeta(), isEmpty);
     });
 
-    test('counts external cloudflared processes', () async {
+    test('startup cleanup kills orphaned cloudflared processes', () async {
       env.gateway.externalPids = [111, 222, 333];
       await manager.initialize();
       await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(env.gateway.killed, containsAll([111, 222, 333]));
+      expect(manager.externalCount, 0);
+    });
+
+    test('counts external cloudflared processes that appear after startup', () async {
+      await manager.initialize();
+      env.gateway.externalPids = [111, 222, 333];
+      await manager.refreshAll();
       expect(manager.externalCount, 3);
+    });
+
+    test('external count excludes helper probe pids', () async {
+      await manager.initialize();
+      env.gateway.externalPids = [111, 222];
+      env.gateway.helperPids.add(111);
+      await manager.refreshAll();
+      expect(manager.externalCount, 1);
     });
 
     test('auto-starts marked tunnels when startTunnelsOnLaunch is on', () async {

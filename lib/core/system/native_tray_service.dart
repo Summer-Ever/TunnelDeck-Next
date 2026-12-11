@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:nativeapi/nativeapi.dart' as na;
 import 'package:tray_manager/tray_manager.dart' as tray;
@@ -100,9 +99,11 @@ class NativeTrayService implements TrayService {
   }
 }
 
-/// Converts a `.ico` asset path into a PNG that `tray_manager` accepts, if the
-/// caller needs to pre-render. Returns null when conversion is unnecessary.
+/// Tray icon asset path.
+///
+/// Windows must use the 32px PNG: tray_manager decodes through GDI+
+/// `Bitmap::FromFile`, which fails on our PNG-compressed 7-entry ICO
+/// (OutOfMemory) and falls back to the generic application icon.
 String? trayIconAsset() {
-  if (Platform.isWindows) return 'assets/app_icon.ico';
   return 'assets/app_icon_32.png';
 }

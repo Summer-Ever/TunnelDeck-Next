@@ -34,7 +34,7 @@ Future<void> main(List<String> args) async {
   final store = SettingsStore(paths.settingsFile, paths.metaFile, logger);
   final settings = store.loadSettings();
 
-  final gateway = const SystemProcessGateway();
+  final gateway = SystemProcessGateway();
   final runtime = CloudflaredRuntime(paths, gateway);
 
   final window = NativeWindowService(logger);

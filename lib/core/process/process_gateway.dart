@@ -26,6 +26,11 @@ abstract class ProcessGateway {
   /// non-zero exits; timeouts yield exit code -1.
   Future<CliResult> run(List<String> command, {Duration timeout = const Duration(seconds: 15)});
 
+  /// PIDs of short-lived helper processes (probes like `tunnel list` /
+  /// `--version`) currently spawned through [run]. They are app-owned and must
+  /// not be reported as external cloudflared processes.
+  Set<int> get helperPids;
+
   /// Starts the tunnel process and streams output lines to [onLine].
   /// [onExit] fires exactly once when the process finishes.
   Future<TunnelProcessHandle> startTunnel({

@@ -116,6 +116,7 @@ class TunnelManager extends ChangeNotifier {
       await refreshCloudflared();
       await loadTunnels();
       await _checkCert();
+      await _cleanupOrphanedProcesses();
       if (pollingEnabled && !_disposed) {
         _timer = Timer.periodic(const Duration(seconds: 3), (_) => _poll());
       }
@@ -139,6 +140,7 @@ class TunnelManager extends ChangeNotifier {
     await refreshCloudflared();
     await loadTunnels();
     await _checkCert();
+    await _refreshExternalCount();
     _notify();
   }
 
@@ -765,13 +767,42 @@ class TunnelManager extends ChangeNotifier {
   Future<void> _refreshExternalCount() async {
     try {
       final pids = await gateway.listCloudflaredPids();
-      final owned = _processes.values.map((p) => p.pid).toSet();
+      final owned = <int>{
+        ..._processes.values.map((p) => p.pid),
+        ...gateway.helperPids,
+      };
       final count = pids.where((pid) => !owned.contains(pid)).length;
       if (count != _externalCount) {
         _externalCount = count;
         _notify();
       }
     } catch (_) {}
+  }
+
+  /// Kills cloudflared processes left behind by previous sessions (e.g. when
+  /// the installer force-closed the app and orphaned its children). Runs
+  /// before auto-start so only processes owned by this instance survive.
+  Future<void> _cleanupOrphanedProcesses() async {
+    try {
+      final pids = await gateway.listCloudflaredPids();
+      final owned = <int>{
+        ..._processes.values.map((p) => p.pid),
+        ...gateway.helperPids,
+      };
+      final orphans = pids.where((pid) => !owned.contains(pid)).toList();
+      if (orphans.isEmpty) return;
+      for (final pid in orphans) {
+        try {
+          await gateway.killTree(pid);
+        } catch (e) {
+          logger.warn('tunnel', '清理遗留 cloudflared 进程 $pid 失败：$e');
+        }
+      }
+      logger.info('tunnel', '清理遗留 cloudflared 进程 ${orphans.length} 个：${orphans.join(', ')}');
+      _externalCount = 0;
+    } catch (e) {
+      logger.warn('tunnel', '枚举 cloudflared 进程失败：$e');
+    }
   }
 
   Future<void> _refreshRemoteConnections() async {

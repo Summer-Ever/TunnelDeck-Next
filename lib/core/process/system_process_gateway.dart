@@ -6,7 +6,10 @@ import 'process_gateway.dart';
 
 /// Real [ProcessGateway] backed by dart:io and Windows system commands.
 class SystemProcessGateway implements ProcessGateway {
-  const SystemProcessGateway();
+  final Set<int> _helperPids = {};
+
+  @override
+  Set<int> get helperPids => Set.unmodifiable(_helperPids);
 
   @override
   Future<CliResult> run(List<String> command, {Duration timeout = const Duration(seconds: 15)}) async {
@@ -19,6 +22,7 @@ class SystemProcessGateway implements ProcessGateway {
     } catch (e) {
       return CliResult(-3, '$e');
     }
+    _helperPids.add(process.pid);
 
     final out = StringBuffer();
     final done = Completer<int>();
@@ -36,6 +40,8 @@ class SystemProcessGateway implements ProcessGateway {
         process.kill();
       } catch (_) {}
       return CliResult(-1, '${out.toString()}\n(超时)');
+    } finally {
+      _helperPids.remove(process.pid);
     }
   }
 

@@ -576,7 +576,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAbout => 'About';
 
   @override
-  String get settingsAboutVersion => 'v1.0.1 · Flutter Windows · Local mode';
+  String get settingsAboutVersion => 'v1.0.2 · Flutter Windows · Local mode';
 
   @override
   String get settingsAboutBody =>

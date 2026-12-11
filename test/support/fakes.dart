@@ -14,6 +14,8 @@ class FakeProcessGateway implements ProcessGateway {
   final List<String> started = [];
   final List<int> killed = [];
   List<int> externalPids = const [];
+  @override
+  final Set<int> helperPids = {};
   CliResult Function(List<String> command)? responder;
   final List<FakeTunnelHandle> handles = [];
 
@@ -43,7 +45,8 @@ class FakeProcessGateway implements ProcessGateway {
   Future<void> killTree(int pid) async => killed.add(pid);
 
   @override
-  Future<List<int>> listCloudflaredPids() async => externalPids;
+  Future<List<int>> listCloudflaredPids() async =>
+      externalPids.where((pid) => !killed.contains(pid)).toList();
 
   @override
   Future<void> startDetached(List<String> command) async => commands.add(command);

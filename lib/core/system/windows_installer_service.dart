@@ -155,7 +155,7 @@ class WindowsInstallerService implements InstallerService {
   Future<void> _writeUninstallKey(String targetExe) async {
     final values = {
       'DisplayName': 'TunnelDeck',
-      'DisplayVersion': '1.0.1',
+      'DisplayVersion': '1.0.2',
       'Publisher': 'TunnelDeck',
       'DisplayIcon': targetExe,
       'InstallLocation': installDir,
