@@ -188,7 +188,7 @@
   "settingsOpenLogDir": "打开日志目录",
   "settingsUninstall": "卸载 TunnelDeck",
   "settingsAbout": "关于",
-  "settingsAboutVersion": "v1.0.0 · Flutter Windows · 本地管理模式",
+  "settingsAboutVersion": "v1.0.1 · Flutter Windows · 本地管理模式",
   "settingsAboutBody": "直接管理 cloudflared 本地配置（config.yml 与凭据文件），不依赖 Zero Trust 远程管理。应用退出时会停止它启动的所有隧道。",
   "versionUnknown": "版本未知",
   "notSet": "未设置",

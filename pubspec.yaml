@@ -1,7 +1,7 @@
 name: tunnel_deck_app
 description: "TunnelDeck - a local-first Cloudflare Tunnel manager for Windows."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.14.2

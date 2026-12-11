@@ -561,7 +561,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAbout => '关于';
 
   @override
-  String get settingsAboutVersion => 'v1.0.0 · Flutter Windows · 本地管理模式';
+  String get settingsAboutVersion => 'v1.0.1 · Flutter Windows · 本地管理模式';
 
   @override
   String get settingsAboutBody =>

@@ -1130,7 +1130,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutVersion.
   ///
   /// In zh, this message translates to:
-  /// **'v1.0.0 · Flutter Windows · 本地管理模式'**
+  /// **'v1.0.1 · Flutter Windows · 本地管理模式'**
   String get settingsAboutVersion;
 
   /// No description provided for @settingsAboutBody.

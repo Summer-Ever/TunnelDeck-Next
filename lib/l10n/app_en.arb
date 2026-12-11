@@ -172,7 +172,7 @@
   "settingsOpenLogDir": "Open log folder",
   "settingsUninstall": "Uninstall TunnelDeck",
   "settingsAbout": "About",
-  "settingsAboutVersion": "v1.0.0 · Flutter Windows · Local mode",
+  "settingsAboutVersion": "v1.0.1 · Flutter Windows · Local mode",
   "settingsAboutBody": "Manages cloudflared's local config (config.yml and credentials) directly, without Zero Trust remote management. Quitting stops every tunnel it started.",
   "versionUnknown": "Unknown version",
   "notSet": "Not set",

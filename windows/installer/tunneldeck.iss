@@ -3,7 +3,7 @@
 ; Never run the produced setup.exe here.
 
 #define MyAppName "TunnelDeck"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "TunnelDeck"
 #define MyAppExeName "tunnel_deck_app.exe"
 
